@@ -8,10 +8,8 @@
 
     <title>Programa | Fira de Projectes DAW 2026</title>
 
-    <!-- Connectem el CSS compartit del grup -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- Estils propis del programa i del minijoc -->
     <style>
 
         /* PORTADA DEL PROGRAMA */
@@ -159,6 +157,7 @@
             text-align: center;
             letter-spacing: 8px;
             outline: none;
+            box-sizing: border-box;
         }
 
         .joc input:focus {
@@ -343,13 +342,9 @@
             </p>
 
 
-            <!-- ACTIVITAT 1 -->
-
             <div class="activitat">
 
-                <div class="hora">
-                    10:00 - 10:30
-                </div>
+                <div class="hora">10:00 - 10:30</div>
 
                 <div class="detall-activitat">
 
@@ -369,13 +364,9 @@
             </div>
 
 
-            <!-- ACTIVITAT 2 -->
-
             <div class="activitat">
 
-                <div class="hora">
-                    10:30 - 11:30
-                </div>
+                <div class="hora">10:30 - 11:30</div>
 
                 <div class="detall-activitat">
 
@@ -394,13 +385,9 @@
             </div>
 
 
-            <!-- ACTIVITAT 3 -->
-
             <div class="activitat">
 
-                <div class="hora">
-                    11:30 - 12:00
-                </div>
+                <div class="hora">11:30 - 12:00</div>
 
                 <div class="detall-activitat">
 
@@ -419,13 +406,9 @@
             </div>
 
 
-            <!-- ACTIVITAT 4 -->
-
             <div class="activitat">
 
-                <div class="hora">
-                    12:00 - 13:00
-                </div>
+                <div class="hora">12:00 - 13:00</div>
 
                 <div class="detall-activitat">
 
@@ -444,13 +427,9 @@
             </div>
 
 
-            <!-- ACTIVITAT 5 -->
-
             <div class="activitat">
 
-                <div class="hora">
-                    13:00 - 13:30
-                </div>
+                <div class="hora">13:00 - 13:30</div>
 
                 <div class="detall-activitat">
 
@@ -469,13 +448,9 @@
             </div>
 
 
-            <!-- ACTIVITAT 6 -->
-
             <div class="activitat">
 
-                <div class="hora">
-                    13:30 - 14:00
-                </div>
+                <div class="hora">13:30 - 14:00</div>
 
                 <div class="detall-activitat">
 
@@ -522,7 +497,7 @@
 
             <p class="descripcio">
                 T'atreveixes a desxifrar el codi secret?
-                Tens 5 intents per descobrir la combinació
+                Tens 10 intents per descobrir la combinació
                 de tres xifres.
             </p>
 
@@ -553,7 +528,7 @@
             </p>
 
             <p class="intents" id="gameAttempts">
-                Intents disponibles: 5
+                Intents disponibles: 10
             </p>
 
             <button
@@ -614,15 +589,11 @@
             }
 
             const input = document.getElementById("gameInput");
-
             const message = document.getElementById("gameMessage");
-
             const attemptsText = document.getElementById("gameAttempts");
-
             const button = document.getElementById("gameButton");
 
             const guessText = input.value.trim();
-
             const guess = Number(guessText);
 
 
@@ -702,7 +673,7 @@
 
         function restartGame() {
 
-            attempts = 5;
+            attempts = 10;
 
             gameFinished = false;
 
@@ -714,7 +685,7 @@
                 "Nou codi generat! Bona sort.";
 
             document.getElementById("gameAttempts").textContent =
-                "Intents disponibles: 5";
+                "Intents disponibles: 10";
 
             document.getElementById("gameButton").disabled = false;
 
@@ -725,7 +696,7 @@
 
         generateCode();
 
-        attempts = 5;
+        attempts = 10;
 
 
         // Permet jugar prement Enter
