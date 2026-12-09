@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Programa | Fira de Projectes DAW 2026</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* PORTADA DEL PROGRAMA */
+
+        .programa-header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .programa-header h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .programa-header p {
+            font-size: 17px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        /* INFORMACIÓ DE LA FIRA */
+
+        .info-fira {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-fira .targeta {
+            text-align: center;
+        }
+
+        .info-fira h3 {
+            color: #2563eb;
+        }
+
+        /* HORARI */
+
+        .activitat {
+            display: flex;
+            gap: 25px;
+            align-items: stretch;
+            margin-bottom: 20px;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 10px;
+            padding: 22px;
+            transition: 0.3s;
+        }
+
+        .activitat:hover {
+            background: #dbeafe;
+            transform: translateY(-3px);
+        }
+
+        .hora {
+            min-width: 105px;
+            color: #2563eb;
+            font-size: 17px;
+            font-weight: bold;
+            border-right: 3px solid #2563eb;
+            padding-right: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .detall-activitat h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .detall-activitat p {
+            margin: 0;
+        }
+
+        .numero {
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* INFORMACIÓ FINAL */
+
+        .nota-programa {
+            background: #dbeafe;
+            border-left: 5px solid #2563eb;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        /* MINI JOC */
+
+        .joc {
+            text-align: center;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: white;
+            padding: 40px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .joc h2 {
+            color: white;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .joc .descripcio {
+            color: #dbeafe;
+            max-width: 550px;
+            margin: 0 auto 15px;
+        }
+
+        .joc .subtitol {
+            color: #93c5fd;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .joc input {
+            display: block;
+            width: 180px;
+            margin: 25px auto 15px;
+            padding: 15px;
+            border: 2px solid #60a5fa;
+            border-radius: 8px;
+            background: #0f172a;
+            color: white;
+            font-size: 25px;
+            text-align: center;
+            letter-spacing: 8px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .joc input:focus {
+            border-color: white;
+        }
+
+        .joc .boto-joc {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .joc .boto-joc:hover {
+            background: #60a5fa;
+            transform: translateY(-2px);
+        }
+
+        .joc .boto-joc:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .missatge-joc {
+            min-height: 28px;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #bfdbfe;
+        }
+
+        .intents {
+            color: #bfdbfe;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .reiniciar {
+            background: transparent;
+            color: white;
+            border: 1px solid #93c5fd;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .reiniciar:hover {
+            background: #2563eb;
+        }
+
+        /* ADAPTACIÓ A MÒBILS */
+
+        @media (max-width: 600px) {
+
+            .programa-header {
+                padding: 50px 15px;
+            }
+
+            .programa-header h1 {
+                font-size: 30px;
+            }
+
+            .activitat {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .hora {
+                border-right: none;
+                border-bottom: 2px solid #2563eb;
+                padding: 0 0 10px 0;
+                min-width: auto;
+            }
+
+            .joc {
+                padding: 30px 15px;
+            }
+
+            .joc h2 {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓ -->
+
+    <nav>
+
+        <div class="logo">FIRA DAW 2026</div>
+
+        <div class="menu">
+
+            <a href="index.html">Inici</a>
+
+            <a class="actiu" href="programa.html">Programa</a>
+
+            <a href="inscripcio.html">Inscripció</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- CAPÇALERA -->
+
+    <header class="programa-header">
+
+        <span class="etiqueta">
+            18 DE DESEMBRE · MATARÓ
+        </span>
+
+        <h1>Programa de la Fira DAW 2026</h1>
+
+        <p>
+            Descobreix totes les activitats, presentacions
+            i experiències tecnològiques de la jornada.
+        </p>
+
+    </header>
+
+
+    <main>
+
+        <!-- INFORMACIÓ GENERAL -->
+
+        <section>
+
+            <h2>Informació de la jornada</h2>
+
+            <p>
+                La Fira de Projectes DAW tindrà lloc el 18 de desembre
+                de 2026 a Mataró. Durant el matí podràs descobrir
+                els projectes dels alumnes, participar en activitats
+                interactives i conèixer noves idees tecnològiques.
+            </p>
+
+            <div class="targetes info-fira">
+
+                <div class="targeta">
+                    <h3>18 desembre</h3>
+                    <p>Data de l'esdeveniment</p>
+                </div>
+
+                <div class="targeta">
+                    <h3>10:00 - 14:00</h3>
+                    <p>Horari de la fira</p>
+                </div>
+
+                <div class="targeta">
+                    <h3>Mataró</h3>
+                    <p>Barcelona</p>
+                </div>
+
+                <div class="targeta">
+                    <h3>Gratuïta</h3>
+                    <p>Amb inscripció prèvia</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROGRAMA D'ACTIVITATS -->
+
+        <section>
+
+            <h2>Horari d'activitats</h2>
+
+            <p>
+                Organitza la teva visita i no et perdis
+                cap de les activitats de la fira.
+            </p>
+
+
+            <div class="activitat">
+
+                <div class="hora">10:00 - 10:30</div>
+
+                <div class="detall-activitat">
+
+                    <span class="numero">ACTIVITAT 01 · BENVINGUDA</span>
+
+                    <h3>Inauguració de la fira</h3>
+
+                    <p>
+                        Benvinguda als assistents i presentació
+                        de la Fira de Projectes DAW 2026.
+                        Explicació de les activitats i dels objectius
+                        de la jornada.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="activitat">
+
+                <div class="hora">10:30 - 11:30</div>
+
+                <div class="detall-activitat">
+
+                    <span class="numero">ACTIVITAT 02 · PROJECTES</span>
+
+                    <h3>Exposició de projectes web</h3>
+
+                    <p>
+                        Els estudiants presentaran les seves creacions:
+                        pàgines web, aplicacions i plataformes digitals
+                        desenvolupades durant el curs.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="activitat">
+
+                <div class="hora">11:30 - 12:00</div>
+
+                <div class="detall-activitat">
+
+                    <span class="numero">ACTIVITAT 03 · DESCANS</span>
+
+                    <h3>Pausa i networking</h3>
+
+                    <p>
+                        Moment per descansar, conversar amb altres
+                        assistents i intercanviar idees sobre
+                        els projectes presentats.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="activitat">
+
+                <div class="hora">12:00 - 13:00</div>
+
+                <div class="detall-activitat">
+
+                    <span class="numero">ACTIVITAT 04 · TECNOLOGIA</span>
+
+                    <h3>Demostracions interactives</h3>
+
+                    <p>
+                        Descobreix aplicacions interactives,
+                        demostracions de programació i minijocs
+                        desenvolupats amb tecnologies web.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="activitat">
+
+                <div class="hora">13:00 - 13:30</div>
+
+                <div class="detall-activitat">
+
+                    <span class="numero">ACTIVITAT 05 · PARTICIPACIÓ</span>
+
+                    <h3>Tallers i activitats per als visitants</h3>
+
+                    <p>
+                        Participa en petites activitats tecnològiques,
+                        posa a prova els teus coneixements
+                        i descobreix noves eines digitals.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="activitat">
+
+                <div class="hora">13:30 - 14:00</div>
+
+                <div class="detall-activitat">
+
+                    <span class="numero">ACTIVITAT 06 · CLOENDA</span>
+
+                    <h3>Tancament de la fira</h3>
+
+                    <p>
+                        Agraïments als participants i assistents,
+                        valoració de la jornada i comiat final.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="nota-programa">
+
+                <strong>Informació important:</strong>
+
+                <p>
+                    L'entrada a la fira és gratuïta,
+                    però cal completar la inscripció prèvia
+                    per poder assistir-hi.
+                </p>
+
+                <a class="boto" href="inscripcio.html">
+                    Inscriu-te a la fira
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- MINI JOC -->
+
+        <section class="joc">
+
+            <span class="subtitol">MINI JOC INTERACTIU · FIRA DAW</span>
+
+            <h2>Hack the Code</h2>
+
+            <p class="descripcio">
+                T'atreveixes a desxifrar el codi secret?
+                Tens 10 intents per descobrir la combinació
+                de tres xifres.
+            </p>
+
+            <input
+                type="text"
+                id="gameInput"
+                placeholder="000"
+                maxlength="3"
+                inputmode="numeric"
+                autocomplete="off"
+                aria-label="Introdueix el codi secret"
+            >
+
+            <button
+                class="boto-joc"
+                id="gameButton"
+                onclick="checkCode()"
+            >
+                DESXIFRAR CODI
+            </button>
+
+            <p
+                class="missatge-joc"
+                id="gameMessage"
+                aria-live="polite"
+            >
+                Esperant el teu primer intent...
+            </p>
+
+            <p class="intents" id="gameAttempts">
+                Intents disponibles: 10
+            </p>
+
+            <button
+                class="reiniciar"
+                onclick="restartGame()"
+            >
+                Tornar a jugar
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- PEU DE PÀGINA -->
+
+    <footer>
+
+        <h3>Fira de Projectes DAW 2026</h3>
+
+        <p>Desenvolupament d'Aplicacions Web</p>
+
+        <p>Projecte educatiu | Mataró</p>
+
+        <p>
+            Creat per Rui Huang, Maximo San Martino Alvarez
+            i Alex Mayo Patau.
+        </p>
+
+        <p>&copy; 2026 Fira de Projectes DAW</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT DEL MINI JOC -->
+
+    <script>
+
+        let secretCode;
+        let attempts;
+        let gameFinished = false;
+
+        // Genera un codi aleatori de tres xifres
+
+        function generateCode() {
+
+            secretCode = Math.floor(Math.random() * 900) + 100;
+
+        }
+
+
+        // Comprova el codi introduït
+
+        function checkCode() {
+
+            if (gameFinished) {
+                return;
+            }
+
+            const input = document.getElementById("gameInput");
+            const message = document.getElementById("gameMessage");
+            const attemptsText = document.getElementById("gameAttempts");
+            const button = document.getElementById("gameButton");
+
+            const guessText = input.value.trim();
+            const guess = Number(guessText);
+
+
+            // Comprova que el codi sigui vàlid
+
+            if (!/^\d{3}$/.test(guessText)) {
+
+                message.textContent =
+                    "Introdueix exactament tres xifres!";
+
+                return;
+
+            }
+
+
+            // Resta un intent
+
+            attempts--;
+
+
+            // Si el codi és correcte
+
+            if (guess === secretCode) {
+
+                message.textContent =
+                    "Correcte! Has hackejat el sistema!";
+
+                gameFinished = true;
+
+                button.disabled = true;
+
+            }
+
+            // Si s'han acabat els intents
+
+            else if (attempts === 0) {
+
+                message.textContent =
+                    "Game Over! El codi era " + secretCode;
+
+                gameFinished = true;
+
+                button.disabled = true;
+
+            }
+
+            // Si el codi és més petit
+
+            else if (guess < secretCode) {
+
+                message.textContent =
+                    "El codi secret és més gran!";
+
+            }
+
+            // Si el codi és més gran
+
+            else {
+
+                message.textContent =
+                    "El codi secret és més petit!";
+
+            }
+
+
+            // Actualitza els intents disponibles
+
+            attemptsText.textContent =
+                "Intents disponibles: " + attempts;
+
+            input.value = "";
+
+        }
+
+
+        // Reinicia el joc
+
+        function restartGame() {
+
+            attempts = 10;
+
+            gameFinished = false;
+
+            generateCode();
+
+            document.getElementById("gameInput").value = "";
+
+            document.getElementById("gameMessage").textContent =
+                "Nou codi generat! Bona sort.";
+
+            document.getElementById("gameAttempts").textContent =
+                "Intents disponibles: 10";
+
+            document.getElementById("gameButton").disabled = false;
+
+        }
+
+
+        // Inicialitza el joc
+
+        generateCode();
+
+        attempts = 10;
+
+
+        // Permet jugar prement Enter
+
+        document.getElementById("gameInput").addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Enter") {
+                    checkCode();
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
