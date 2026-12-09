@@ -1,4 +1,4 @@
-# Fira de Projectes DAW 2026 ----
+# Fira de Projectes DAW 2026 
 
 ## Descripció del projecte
 
